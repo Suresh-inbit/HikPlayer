@@ -1,0 +1,52 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify version and tests
+        run: |
+          set -eu
+          version=$(node -p "require('./player/appinfo.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          for file in player/*.js tvservice/*.js; do node --check "$file"; done
+          node --test tests/*.test.js
+      - name: Package the webOS app
+        run: |
+          set -eu
+          npm exec --yes --package=@webos-tools/cli@3.2.6 -- ares-package player tvservice
+          sha256sum *.ipk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: webos
+          path: |
+            *.ipk
+            SHA256SUMS
+          retention-days: 7
+  publish:
+    needs: package
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: webos
+      - name: Publish IPK and checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" *.ipk SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "HikPlayer $GITHUB_REF_NAME" --notes "Install the IPK on a paired LG TV. [Version history](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/docs/version.md)"

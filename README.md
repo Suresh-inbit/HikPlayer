@@ -28,13 +28,25 @@ The tested setup uses H.265 for individual cameras and H.264 for the four-camera
 
 ```sh
 ares-package player tvservice
-ares-install --device myTV com.home.parentcameras.player_2.6.0_all.ipk
+ares-install --device myTV com.home.parentcameras.player_2.6.1_all.ipk
 ares-launch --device myTV com.home.parentcameras.player
 ```
 
 3. Enter the DVR’s private IPv4 address, username and password on the TV. Choose **Save and watch**. Upgrading from a version with a built-in DVR address requires entering the address and password once.
 
 **Privacy:** The TV saves the login in plaintext app storage. The local HTTP and RTSP connections are unencrypted. Use a trusted LAN and a dedicated DVR account with minimal permissions. To remove the saved login, open **Settings → Forget login** and confirm. Keep credentials, footage and pairing keys out of public issues and commits.
+
+## Updates
+
+**Settings → Check for updates** looks up the latest stable [GitHub release](https://github.com/Suresh-inbit/HikPlayer/releases/latest). Automatic checks are on by default. Turn off **Auto check** in Settings to disable them. The TV contacts GitHub directly, which exposes the network's public IP address to GitHub. No DVR address, credentials or footage are included in this request. Local viewing works offline.
+
+To install the latest version on a paired TV, run the following from the repository on a Linux computer on the same LAN with GitHub CLI authenticated, npm and GNU sha256sum installed. Replace `myTV` with your paired alias.
+
+```sh
+./scripts/update-tv.sh myTV
+```
+
+The script downloads the IPK, compares it with the release checksum, installs it and launches the app. The TV does not install packages itself. Developer Mode must be active.
 
 ## Remote controls
 

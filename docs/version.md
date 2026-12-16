@@ -2,6 +2,10 @@
 
 ## 16 December 2026
 
+### 2.6.1 · Release notifications
+
+Settings shows the installed version and can check GitHub for updates. A grid notice appears when a newer stable IPK is available. Automatic checks can be disabled. A paired computer can install the latest release with one command.
+
 ### 2.6.0 · Configurable DVR address
 
 Enter the DVR’s private IPv4 address on the TV. Live video, recordings, event searches and previews all use the saved address. Changing the address or username requires the password again.

@@ -1,6 +1,6 @@
 {
   "id": "com.home.parentcameras.player",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "vendor": "Home",
   "type": "web",
   "main": "index.html",

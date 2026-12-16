@@ -118,6 +118,10 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 #cursor,#playingMarker {z-index:2}
 #seek {margin-top:.65vh}
 #archiveNote {font-size:1.95vh}
+#updates {display:flex;align-items:center;gap:.75vw;margin-top:1.6vh;padding-top:1.3vh;border-top:1px solid #344050;font-size:1.95vh}
+#updateResult {margin-right:auto;color:#cbd7e7}
+#updateBadge {font-size:1.9vh;color:#8de7ca}
+#warning:empty {display:none}
 </style>
 </head>
 <body>
@@ -147,11 +151,14 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 <button type="button" id="cancel">Cancel</button>
 <button type="button" id="forget">Forget login</button></div>
 <p id="warning"></p>
+<div id="updates"><strong id="installed"></strong><span id="updateResult" role="status"></span>
+<button type="button" id="autoUpdates">Auto check</button>
+<button type="button" id="checkUpdates">Check for updates</button></div>
 </form>
 <section id="grid" hidden>
 <header>
 <h1>Home Cameras &nbsp;<span class="live">LIVE</span></h1>
-<div><time id="clock"></time><button id="recordings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Recordings</button>
+<div><span id="updateBadge" hidden></span><time id="clock"></time><button id="recordings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Recordings</button>
 <button id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Settings</button></div>
 </header>
 <div id="tiles"></div>
@@ -195,5 +202,6 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 <script src="mosaic.js"></script>
 <script src="player.js"></script>
 <script src="archive.js"></script>
+<script src="updates.js"></script>
 </body>
 </html>
