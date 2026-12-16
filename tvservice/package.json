@@ -1,0 +1,5 @@
+{
+  "name": "com.home.parentcameras.player.service",
+  "version": "2.6.0",
+  "main": "service.js"
+}

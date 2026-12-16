@@ -1,0 +1,13 @@
+{
+  "id": "com.home.parentcameras.player",
+  "version": "2.6.0",
+  "vendor": "Home",
+  "type": "web",
+  "main": "index.html",
+  "title": "Home Cameras",
+  "icon": "icon.png",
+  "requiredACG": [],
+  "disableBackHistoryAPI": true,
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#10243a"
+}
