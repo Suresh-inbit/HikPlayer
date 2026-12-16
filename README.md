@@ -28,7 +28,7 @@ The tested setup uses H.265 for individual cameras and H.264 for the four-camera
 
 ```sh
 ares-package player tvservice
-ares-install --device myTV com.home.parentcameras.player_2.6.1_all.ipk
+ares-install --device myTV com.home.parentcameras.player_2.6.2_all.ipk
 ares-launch --device myTV com.home.parentcameras.player
 ```
 

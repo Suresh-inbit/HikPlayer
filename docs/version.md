@@ -2,9 +2,9 @@
 
 ## 16 December 2026
 
-### 2.6.1 · Release notifications
+### 2.6.1–2.6.2 · Release notifications
 
-Settings shows the installed version and can check GitHub for updates. A grid notice appears when a newer stable IPK is available. Automatic checks can be disabled. A paired computer can install the latest release with one command.
+Settings shows the installed version and can check GitHub for updates. A grid notice appears when a newer stable IPK is available. Automatic checks can be disabled. A paired computer can install the latest release with one command. Version 2.6.2 is a version-only release for testing that upgrade path.
 
 ### 2.6.0 · Configurable DVR address
 
