@@ -122,12 +122,18 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 #updateResult {margin-right:auto;color:#cbd7e7}
 #updateBadge {font-size:1.9vh;color:#8de7ca}
 #warning:empty {display:none}
+.network {display:inline-flex;align-items:center;gap:.45vw;font-size:1.9vh;font-weight:600;color:#cbd7e7;letter-spacing:normal;vertical-align:middle;white-space:nowrap}
+.network::before {content:"";width:.95vh;height:.95vh;border-radius:50%;background:currentColor}
+.network[data-state=online] {color:#79e5bb}
+.network[data-state=offline] {color:#ff9c92}
+#setup .network,#grid .network {margin-left:1vw}
+#playingCamera {max-width:19vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 </style>
 </head>
 <body>
 <main>
 <form id="setup" hidden>
-<h1>Camera settings</h1>
+<h1>Camera settings<span class="network" role="status"></span></h1>
 <h2>DVR login · Saved on this TV</h2>
 <div class="fields credentials">
 <label>DVR IPv4 address<input id="host" required maxlength="15" placeholder="Private LAN IP"></label>
@@ -157,7 +163,7 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 </form>
 <section id="grid" hidden>
 <header>
-<h1>Home Cameras &nbsp;<span class="live">LIVE</span></h1>
+<h1>Home Cameras &nbsp;<span class="live">LIVE</span><span class="network" role="status"></span></h1>
 <div><span id="updateBadge" hidden></span><time id="clock"></time><button id="recordings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Recordings</button>
 <button id="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h10m4 0h4M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>Settings</button></div>
 </header>
@@ -165,7 +171,7 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 <footer><span id="hint"></span><span class="keys"><kbd>← ↑ ↓ →</kbd> Choose camera</span><span class="keys"><kbd>OK</kbd> Full screen</span><span class="keys"><kbd>↑</kbd> Top row to Recordings &amp; Settings</span><span id="pages"></span></footer>
 </section>
 <section id="archive" hidden>
-<header><div><h1>Recordings</h1><strong id="playingCamera"></strong><time id="position"></time></div><button id="toLive">Live cameras</button></header>
+<header><div><h1>Recordings</h1><strong id="playingCamera"></strong><time id="position"></time></div><div><span class="network" role="status"></span><button id="toLive">Live cameras</button></div></header>
 <aside id="transport">
 <h2>Cameras</h2><div id="cameraList"></div>
 <h2>Date</h2>
@@ -193,7 +199,7 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 <canvas id="mosaic" hidden></canvas>
 <video muted autoplay playsinline></video>
 <strong id="paused" hidden>Ⅱ PAUSED</strong>
-<div id="bar"><button id="return">All cameras</button><div><span class="live">LIVE</span><strong id="title"></strong><span id="dots"></span></div><span><kbd>◀</kbd> Change camera <kbd>▶</kbd></span></div>
+<div id="bar"><button id="return">All cameras</button><div><span class="live">LIVE</span><strong id="title"></strong><span id="dots"></span><span class="network" role="status"></span></div><span><kbd>◀</kbd> Change camera <kbd>▶</kbd></span></div>
 </section>
 <div id="status" role="status"></div>
 </main>
@@ -203,5 +209,6 @@ small {display:block;font-size:1.8vh;color:#b9c8da;margin-top:.4vh}
 <script src="player.js"></script>
 <script src="archive.js"></script>
 <script src="updates.js"></script>
+<script src="network.js"></script>
 </body>
 </html>

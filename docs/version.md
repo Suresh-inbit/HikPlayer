@@ -1,5 +1,11 @@
 # Home Cameras version history
 
+## 19 December 2026
+
+### 2.6.3–2.6.4 · DVR connection status
+
+A colored dot and the labels **Connected** and **Disconnected** report whether the DVR answers the TV on RTSP port 554. The check runs separately from video, GitHub updates and the Developer Mode connection.
+
 ## 16 December 2026
 
 ### 2.6.1–2.6.2 · Release notifications

@@ -17,6 +17,11 @@ function withAddress(handler) {
   };
 }
 
+const checkRecorder = require('./reachability');
+service.register('reachability', withAddress(message => {
+  checkRecorder(message.payload.host, reachable => message.respond({returnValue:true,reachable}));
+}));
+
 service.register('watch', withAddress(message => {
   const {host, user, password, channel, recording} = message.payload;
   const stamp = /^\d{8}T\d{6}Z$/;

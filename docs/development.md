@@ -31,7 +31,7 @@ for file in player/*.js tvservice/*.js; do
   node --check "$file" || exit 1
 done
 ares-package player tvservice
-ares-install --device myTV com.home.parentcameras.player_2.6.2_all.ipk
+ares-install --device myTV com.home.parentcameras.player_2.6.4_all.ipk
 ares-launch --device myTV com.home.parentcameras.player
 ```
 
@@ -89,6 +89,6 @@ For end-to-end latency, record `performance.now()` immediately before selecting 
 
 ## Publish a release
 
-Keep both package versions in sync and update the version history. After the checks on main pass, push a matching tag such as `v2.6.2`. The release workflow checks the tag and manifests, runs tests, builds the IPK and publishes it with SHA256SUMS. Only the publish job has repository write permission. Verify the release assets and the update check on a paired TV.
+Keep both package versions in sync and update the version history. After the checks on main pass, push a matching tag such as `v2.6.4`. The release workflow checks the tag and manifests, runs tests, builds the IPK and publishes it with SHA256SUMS. Only the publish job has repository write permission. Verify the release assets and the update check on a paired TV.
 
 The release checker uses the public latest-release endpoint without a token. It accepts a stable version only when the corresponding IPK is present. Successful checks are cached for 24 hours. Manual checks bypass the cache. The checksum detects mismatched downloads and is distributed alongside the IPK. It is not a separate digital signature.

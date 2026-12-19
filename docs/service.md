@@ -2,7 +2,7 @@
 
 [Developer guide](README.md) · [Architecture](architecture.md) · [Playback](playback.md)
 
-The web app calls `webOS.service.request` with the URI `luna://com.home.parentcameras.player.service`. [service.js](../tvservice/service.js) registers four methods. Each receives `host` (private IPv4), `user` and `password` in its payload. Channel numbers are strings. The examples below omit credentials.
+The web app calls `webOS.service.request` with the URI `luna://com.home.parentcameras.player.service`. [service.js](../tvservice/service.js) registers five methods. The four media methods receive `host` (private IPv4), `user` and `password` in its payload. Channel numbers are strings. The examples below omit credentials.
 
 | Method | Additional payload | Successful result |
 | --- | --- | --- |
@@ -23,6 +23,8 @@ For recorded playback, add this field to `watch`. Omitting it selects live video
 ```
 
 The service checks the compact timestamp pattern and requires start to precede end. The UI chooses an end time from the recording index. See [time handling](playback.md#recording-time) before changing the timestamp conversion.
+
+The separate `reachability` method accepts only the DVR host and returns a boolean `reachable`. A valid RTSP response including an authentication challenge confirms connectivity. It does not verify credentials or camera availability. The UI checks every 15 seconds, retries after five seconds on failure, and pauses while hidden.
 
 ## Zero-Channel video
 
